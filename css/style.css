@@ -1,0 +1,49 @@
+:root {
+    --bg1: #ffc2c8;
+    --bg2: #ffd3b9;
+    --bgui1: #fff3f3;
+    --bgui2: #ffe2e2;
+}   
+
+body {
+    background-image: linear-gradient(to bottom right, var(--bg1), var(--bg2));   
+}
+
+.containerPrincipal {
+    width: 100%;
+    display: grid;
+    grid-template-areas: "sidebar main" ;
+    grid-template-columns: 200px auto;
+}
+
+aside {
+    grid-area: sidebar;
+    min-height: 100vh;
+    background: lightgray;
+}
+
+.botoesSideBar{
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    row-gap: 10px;
+}
+
+.inicioPagina{
+    display: block;
+    grid-area: main;
+    height: 100vw;
+    background-color: gray;
+}
+
+.buscarPagina{
+    display: none;
+}
+
+.playlistPagina{
+    display: none;
+}
+
+.favoritosPagina{
+    display: none;
+}
