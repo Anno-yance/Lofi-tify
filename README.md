@@ -10,3 +10,10 @@ Principal - 3a0a14
 Secundário - 7a3b47
 Acentual - e8334d
 Tocando agora - b01e38
+
+Fazer:
+Shuffle
+Loop
+Musica arrastavel na playlist
+Salvar playlists
+Clicar nos segundos para mostrar quanto tempo resta
