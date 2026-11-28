@@ -3,47 +3,168 @@
     --bg2: #ffd3b9;
     --bgui1: #fff3f3;
     --bgui2: #ffe2e2;
-}   
-
-body {
-    background-image: linear-gradient(to bottom right, var(--bg1), var(--bg2));   
+    --tleve: #7a3b47
 }
 
-.containerPrincipal {
+* {
+    margin: 0px;
+    padding: 0px;
+    box-sizing: border-box;
+}
+
+body {
+    background-image: linear-gradient(to bottom right, var(--bg1), var(--bg2));
+    background-attachment: fixed;
+    min-height: 100vh;
+    font-family: 'Poppins', sans-serif;
+    color: #3a0a14;
+}
+
+.vrido {
+    background: rgba(255, 255, 255, 0.55);
+    border: 1px solid rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(20px);
+    box-shadow: 0 8px 32px rgba(200, 40, 60, 0.10);
+    border-radius: 32px;
+}
+
+#containerPrincipal {
+    min-height: 100vh;
+    padding: 32px;
+    gap: 24px;
     width: 100%;
     display: grid;
     grid-template-areas: "sidebar main" ;
-    grid-template-columns: 200px auto;
+    grid-template-columns: 240px 1fr;
+}
+
+.containerMusicas {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 20px 28px;
 }
 
 aside {
     grid-area: sidebar;
-    min-height: 100vh;
-    background: lightgray;
+    padding: 24px 20px;
 }
 
-.botoesSideBar{
+#botoesSideBar{
     padding: 10px;
     display: flex;
     flex-direction: column;
     row-gap: 10px;
 }
 
-.inicioPagina{
-    display: block;
+main {
     grid-area: main;
-    height: 100vw;
+}
+
+#inicioPagina{
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.infoMusicaPlayer{
+    color: var(--tleve);
+}
+
+.infoMusica{
+    color: var(--tleve);
+}
+
+.cardMusica{
+    display: flex; 
+    align-items: center;
+    gap: 16px;
+}
+
+.trackNumber{
+    width: 16px;
+    font-size:12px;
+}
+
+.cover{
+    width: 44px;
+    height: auto;
+    border-radius: 12px;
+    object-fit: cover;
+}
+
+.textoMusica{
+    flex: 1;
+}
+
+.cardMusica .nomeMusica{
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.duracaoMusica {
+    font-size: 11px;
+}
+
+#playingNow {
+    display: flex;
+    align-items: center;
+    gap: 36px;
+    padding: 28px;
+}
+
+.coverGrande {
+    width: 200px;
+    height: auto;
+    border-radius: 24px;
+    object-fit: cover;
+    flex: none;
+}
+
+#tocandoAgora {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    color: #b01e38;
+}
+
+#playingNow .nomeMusicaPlayer {
+    font-size: 44px;
+    font-weight: 700;
+    line-height: 1.1;
+}
+
+#buscarPagina{
+    display: none;
+}
+
+#playlistPagina{
+    display: none;
+}
+
+#favoritosPagina{
+    display: none;
+}
+
+#progressBar {
+    width: 100%;
+    background-color: grey;
+}
+
+#progress{
+    width: 1%;
+    height: 30px;
+    background-color: green;
+}
+
+#audioBar {
+    width: 100%;
     background-color: gray;
 }
 
-.buscarPagina{
-    display: none;
-}
-
-.playlistPagina{
-    display: none;
-}
-
-.favoritosPagina{
-    display: none;
+#audioLevel {
+    width: 1%;
+    height: 30px;
+    background-color: green;
 }

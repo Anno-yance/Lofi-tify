@@ -6,14 +6,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Lofi-tify</title>
     <link rel="stylesheet" href="css/style.css">
-    </script>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
+
 </head>
 
 <body>
-    <div class="containerPrincipal">
-        <aside>
-            Lofi-tify
-            <div class="botoesSideBar">
+    <div id="containerPrincipal">
+        <aside class="vrido">
+            <div id="lofitify"> <img src="img/Ui/Logo.png" id="logo" alt=""> Lofi-tify</div>
+            <div id="botoesSideBar">
                 <button type="button" id="inicioBtn">Início</button>
                 <button type="button" id="buscarBtn">Buscar</button>
                 <button type="button" id="playlistBtn">Playlists</button>
@@ -21,29 +22,69 @@
             </div>
         </aside>
         <main>
-            <div class="inicioPagina">
-                <section id="welcomeText">
+            <section id="inicioPagina">
+                <div id="welcomeText">
                     <h1>Bom dia.</h1>
-                </section>
-                <section id="playingNow">
-                    TOCANDO AGORA
-                </section>
-                <section id="playlist">
+                </div>
+                <div id="playingNow" class="vrido">
+                    <img src="img/Song Covers/acfley.jpg" class="coverGrande" alt="">
+                    <div class="textoPlayer">
+                        <p id="tocandoAgora">TOCANDO AGORA</p>
+                        <p class="nomeMusicaPlayer">Nome da música</p>
+                        <p class="infoMusicaPlayer"><span class="artistaPlayer">Artista</span> · <span class="albumPlayer">Álbum</span></p>
+                    </div>
+                </div>
+                <div id="playlistSection" class="vrido">
+                    <ol class="containerMusicas">
+                        <li class="cardMusica">
+                            <span class="trackNumber">1</span>
+                            <img src="img/Song Covers/acfley.jpg" class="cover" alt="Capa">
+                            <div class="textoMusica">
+                                <p class="nomeMusica">Nome da música</p>
+                                <p><span class="artista">Artista</span> · <span class="album">Álbum</span></p>
+                            </div>
+                            <span class="duracaoMusica">0:00</span>
+                        </li>
+                    </ol>
+                </div>
+            </section>
 
-                </section>
-            </div>
-            <div class="buscarPagina">
+            <section id="buscarPagina">
 
-            </div>
-            <div class="playlistPagina">
+            </section>
 
-            </div>
-            <div class="favoritosPagina">
+            <section id="playlistPagina">
 
-            </div>
+            </section>
+            <section id="favoritosPagina">
+
+            </section>
+
+            <section id="playerBarra">
+                <div id="infoMusicaPlayer">
+                    <p class="nomeMusicaPlayer">Nome da música</p>
+                    <p class="infoMusicaPlayer"><span class="artistaPlayer">Artista</span> · <span class="albumPlayer">Álbum</span></p>
+                </div>
+                <div id="botoesPlayer">
+                    <button aria-label="Última música tocada" id="lastSongPlayed"><img src="img/Ui/LastSongPlayed.png" alt=""></button> 
+                    <button aria-label="Tocar" id="playButton"><img src="img/Ui/Play.png" alt=""></button> 
+                    <button aria-label="Próxima música" id="nextSongUp"><img src="img/Ui/NextSongUp.png" alt=""></button>
+                </div>
+                <div id="containerProgress">
+                    <span id="tempoTocado">0:00</span>
+                    <div id="progressBar">
+                        <div id="progress"></div>
+                    </div>
+                    <span id="tempoMusica">3:30</span>
+                </div>
+                <div id="audioBar">
+                    <div id="audioLevel"></div>
+                </div>
+
+            </section>
         </main>
     </div>
+    <script src="js/script.js"></script>
 </body>
-<script src="js/script.js"></script>
 
 </html>
