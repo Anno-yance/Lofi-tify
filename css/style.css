@@ -3,13 +3,27 @@
     --bg2: #ffd3b9;
     --bgui1: #fff3f3;
     --bgui2: #ffe2e2;
-    --tleve: #7a3b47
+    --tleve: #7a3b47;
+    --tpequeno: #b01e38
 }
 
 * {
     margin: 0px;
     padding: 0px;
     box-sizing: border-box;
+}
+
+#logo {
+    font-size: 44px;
+}
+
+#logo img {
+    height: 44px;
+    width: 44px;
+}
+
+.pixel {
+    image-rendering: pixelated;
 }
 
 body {
@@ -20,9 +34,14 @@ body {
     color: #3a0a14;
 }
 
+.footer {
+    font-size: 11px;
+    color: var(--tleve);
+}
+
 .vrido {
-    background: rgba(255, 255, 255, 0.55);
-    border: 1px solid rgba(255, 255, 255, 0.85);
+    background: rgba(255, 255, 255, 0.35);
+    border: 1px solid rgba(255, 255, 255, 0.75);
     backdrop-filter: blur(20px);
     box-shadow: 0 8px 32px rgba(200, 40, 60, 0.10);
     border-radius: 32px;
@@ -34,7 +53,7 @@ body {
     gap: 24px;
     width: 100%;
     display: grid;
-    grid-template-areas: "sidebar main" ;
+    grid-template-areas: "sidebar main";
     grid-template-columns: 240px 1fr;
 }
 
@@ -51,7 +70,7 @@ aside {
     padding: 24px 20px;
 }
 
-#botoesSideBar{
+#botoesSideBar {
     padding: 10px;
     display: flex;
     flex-direction: column;
@@ -59,52 +78,57 @@ aside {
 }
 
 main {
-    grid-area: main;
-}
-
-#inicioPagina{
     display: flex;
     flex-direction: column;
     gap: 24px;
+    grid-area: main;
 }
 
-.infoMusicaPlayer{
+#inicioPagina {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    flex: 1;
+}
+
+.infoMusicaPlayer {
     color: var(--tleve);
 }
 
-.infoMusica{
+.infoMusica {
     color: var(--tleve);
 }
 
-.cardMusica{
-    display: flex; 
+.cardMusica {
+    display: flex;
     align-items: center;
     gap: 16px;
+    cursor: pointer;
 }
 
-.trackNumber{
+.trackNumber {
     width: 16px;
-    font-size:12px;
+    font-size: 12px;
 }
 
-.cover{
+.cover {
     width: 44px;
     height: auto;
     border-radius: 12px;
     object-fit: cover;
 }
 
-.textoMusica{
+.textoMusica {
     flex: 1;
 }
 
-.cardMusica .nomeMusica{
+.cardMusica .nomeMusica {
     font-size: 13px;
     font-weight: 600;
 }
 
 .duracaoMusica {
-    font-size: 11px;
+    font-size: 12px;
 }
 
 #playingNow {
@@ -126,7 +150,7 @@ main {
     font-size: 12px;
     font-weight: 700;
     letter-spacing: 0.12em;
-    color: #b01e38;
+    color: var(--tpequeno);
 }
 
 #playingNow .nomeMusicaPlayer {
@@ -135,36 +159,126 @@ main {
     line-height: 1.1;
 }
 
-#buscarPagina{
-    display: none;
+#playerBarra {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    padding: 16px 28px;
 }
 
-#playlistPagina{
-    display: none;
+#infoMusicaPlayer {
+    width: 200px;
+    white-space: nowrap;
+    text-overflow: clip;
+    overflow: hidden;
 }
 
-#favoritosPagina{
-    display: none;
+#containerProgress {
+    align-items: center;
+    gap: 16px;
+    display: flex;
+    flex: 1;
+}
+
+button {
+    background: transparent;
+    outline: none;
+    border: none;
+    cursor: pointer;
+}
+
+button:focus-visible {
+    outline: black;
+    border-style: dashed;
+}
+
+.smallerButton img {
+    height: 24px;
+    width: 24px;
+}
+
+.smallerButton {
+    padding: 12px;
+}
+
+#botoesPlayer {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.button:active {
+    transform: scale(0.85);
+}
+
+#playButton img {
+    height: 44px;
+    width: 44px;
+}
+
+.sidebarButton img {
+    height: 44px;
+    width: 44px;
 }
 
 #progressBar {
-    width: 100%;
-    background-color: grey;
+    flex: 1;
+    height: 6px;
+    border-radius: 99px;
+    background-color: rgba(214, 32, 61, 0.18);
 }
 
-#progress{
-    width: 1%;
-    height: 30px;
-    background-color: green;
+#progress {
+    width: 35%;
+    height: 100%;
+    border-radius: 99px;
+    background: #e8334d;
+}
+
+#containerAudio {
+    align-items: center;
+    gap: 16px;
+    display: flex;
 }
 
 #audioBar {
-    width: 100%;
-    background-color: gray;
+    width: 110px;
+    height: 6px;
+    border-radius: 99px;
+    background-color: rgba(214, 32, 61, 0.18);
 }
 
 #audioLevel {
-    width: 1%;
-    height: 30px;
-    background-color: green;
+    width: 35%;
+    height: 100%;
+    border-radius: 99px;
+    background: #e8334d;
+}
+
+#tempoTocado,
+#tempoMusica,
+#audioPercentage {
+    color: var(--tpequeno);
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+}
+
+#tempoTocado,
+#tempoMusica {
+    min-width: 4ch;
+}
+
+#tempoTocado:hover {
+    cursor: pointer;
+}
+
+#audioPercentage {
+    transition: opacity 0.5s ease-in-out;
+    opacity: 0;
+    min-width: 3ch;
+}
+
+#containerAudio:hover #audioPercentage {
+    opacity: 1;
+    transition: opacity 0.5s ease-in-out;
 }
