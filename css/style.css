@@ -4,7 +4,7 @@
     --bgui1: #fff3f3;
     --bgui2: #ffe2e2;
     --tleve: #7a3b47;
-    --tpequeno: #b01e38
+    --tpequeno: #b01e38;
 }
 
 * {
@@ -13,13 +13,20 @@
     box-sizing: border-box;
 }
 
-#logo {
-    font-size: 44px;
+footer {
+    text-align: center;
+    margin-top: auto;
 }
 
-#logo img {
-    height: 44px;
-    width: 44px;
+#lofitify {
+    font-size: 35px;
+    font-weight: 700;
+    text-align: center;
+}
+
+#lofitify img {
+    height: 35px;
+    width: 35px;
 }
 
 .pixel {
@@ -57,17 +64,11 @@ body {
     grid-template-columns: 240px 1fr;
 }
 
-.containerMusicas {
-    list-style: none;
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-    padding: 20px 28px;
-}
-
 aside {
     grid-area: sidebar;
     padding: 24px 20px;
+    display: flex;
+    flex-direction: column;
 }
 
 #botoesSideBar {
@@ -91,6 +92,40 @@ main {
     flex: 1;
 }
 
+/* ---------- abas ---------- */
+#abas {
+    display: flex;
+    gap: 8px;
+    padding: 20px 28px 0;
+}
+
+.aba {
+    padding: 8px 18px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 500;
+    color: inherit;
+}
+
+.aba:hover {
+    background: rgba(255, 255, 255, 0.6);
+}
+
+.aba.ativa {
+    background: #fff;
+    font-weight: 600;
+    box-shadow: 0 2px 8px rgba(200, 40, 60, 0.12);
+}
+
+/* ---------- lista de músicas ---------- */
+.containerMusicas {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 12px 18px 20px;
+}
+
 .infoMusicaPlayer {
     color: var(--tleve);
 }
@@ -104,6 +139,33 @@ main {
     align-items: center;
     gap: 16px;
     cursor: pointer;
+    padding: 6px 10px;
+    border-radius: 16px;
+}
+
+.cardMusica:hover {
+    background: rgba(255, 255, 255, 0.5);
+}
+
+.cardMusica.selecionada {
+    background: #fff;
+}
+
+.cardMusica.arrastando {
+    opacity: 0.4;
+}
+
+.cardMusica.alvoAcima {
+    box-shadow: 0 -3px 0 var(--tpequeno);
+}
+
+.cardMusica.alvoAbaixo {
+    box-shadow: 0 3px 0 var(--tpequeno);
+}
+
+.cardMusica:focus-visible {
+    outline: 2px solid var(--tpequeno);
+    outline-offset: 2px;
 }
 
 .trackNumber {
@@ -113,7 +175,7 @@ main {
 
 .cover {
     width: 44px;
-    height: auto;
+    height: 44px;
     border-radius: 12px;
     object-fit: cover;
 }
@@ -131,6 +193,7 @@ main {
     font-size: 12px;
 }
 
+/* ---------- tocando agora ---------- */
 #playingNow {
     display: flex;
     align-items: center;
@@ -140,7 +203,7 @@ main {
 
 .coverGrande {
     width: 200px;
-    height: auto;
+    height: 200px;
     border-radius: 24px;
     object-fit: cover;
     flex: none;
@@ -159,6 +222,7 @@ main {
     line-height: 1.1;
 }
 
+/* ---------- barra do player ---------- */
 #playerBarra {
     display: flex;
     align-items: center;
@@ -187,9 +251,10 @@ button {
     cursor: pointer;
 }
 
+/* o foco antigo mudava o tamanho do botão por causa da borda */
 button:focus-visible {
-    outline: black;
-    border-style: dashed;
+    outline: 2px solid var(--tpequeno);
+    outline-offset: 2px;
 }
 
 .smallerButton img {
@@ -226,13 +291,15 @@ button:focus-visible {
     height: 6px;
     border-radius: 99px;
     background-color: rgba(214, 32, 61, 0.18);
+    cursor: pointer;
 }
 
 #progress {
-    width: 35%;
+    width: 0;
     height: 100%;
     border-radius: 99px;
     background: #e8334d;
+    pointer-events: none;
 }
 
 #containerAudio {
@@ -246,13 +313,15 @@ button:focus-visible {
     height: 6px;
     border-radius: 99px;
     background-color: rgba(214, 32, 61, 0.18);
+    cursor: pointer;
 }
 
 #audioLevel {
-    width: 35%;
+    width: 100%;
     height: 100%;
     border-radius: 99px;
     background: #e8334d;
+    pointer-events: none;
 }
 
 #tempoTocado,
@@ -266,10 +335,6 @@ button:focus-visible {
 #tempoTocado,
 #tempoMusica {
     min-width: 4ch;
-}
-
-#tempoTocado:hover {
-    cursor: pointer;
 }
 
 #audioPercentage {

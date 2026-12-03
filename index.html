@@ -15,11 +15,13 @@
         <aside class="vrido">
             <div id="lofitify" class="pixel"> <img src="img/Ui/Logo.png" id="logo" alt=""> Lofi-tify</div>
             <div id="botoesSideBar">
-                <button type="button" aria-label="Loop button" id="loop" class="pixel button sidebarButton"><img src="img/Ui/Loop.png" alt=""></button>
-                <button type="button" aria-label="Shuffle button" id="shuffle" class="pixel button sidebarButton"><img src="img/Ui/Shuffle.png" alt=""></button>
-                <footer class="trabalho">Trabalho de Autoria Web</footer>
-                <footer class="creditos">Pedro Barbosa · Kaiky Bhernarddo</footer>
+                <button type="button" aria-label="Repetir: desligado" id="loop" class="pixel button sidebarButton"><img src="img/Ui/Loop.png" alt=""></button>
+                <button type="button" aria-label="Aleatório" aria-pressed="false" id="shuffle" class="pixel button sidebarButton"><img src="img/Ui/Shuffle.png" alt=""></button>
             </div>
+            <footer class="footer">
+                <p class="trabalho">Trabalho de Autoria Web</p>
+                <p class="creditos">Pedro Barbosa · Kaiky Bhernarddo</p>
+            </footer>
         </aside>
         <main>
             <section id="inicioPagina">
@@ -27,34 +29,29 @@
                     <h1>Bom dia.</h1>
                 </div>
                 <div id="playingNow" class="vrido">
-                    <img src="img/Song Covers/Breakcore/acfley.jpg" class="coverGrande" alt="">
+                    <img src="" id="capaGrande" class="coverGrande" alt="">
                     <div class="textoPlayer">
                         <p id="tocandoAgora">TOCANDO AGORA</p>
-                        <p class="nomeMusicaPlayer">Anyone can find love (except you)</p>
-                        <p class="infoMusicaPlayer"><span class="artistaPlayer">Artista</span> · <span class="albumPlayer">Álbum</span></p>
+                        <p class="nomeMusicaPlayer"></p>
+                        <p class="infoMusicaPlayer"></p>
                     </div>
                 </div>
                 <div id="playlistSection" class="vrido">
-                    <ol class="containerMusicas">
-                        <li class="cardMusica">
-                            <span class="trackNumber">1</span>
-                            <img src="img/Song Covers/Breakcore/acfley.jpg" class="cover" alt="Capa">
-                            <div class="textoMusica">
-                                <p class="nomeMusica">Nome da música</p>
-                                <p class="infoMusica"><span class="artista">Artista</span> · <span class="album">Álbum</span></p>
-                            </div>
-                            <span class="duracaoMusica">0:00</span>
-                        </li>
-                    </ol>
+                    <div id="abas">
+                        <button type="button" class="aba ativa" data-genero="todas" aria-pressed="true">Todas</button>
+                        <button type="button" class="aba" data-genero="lofi" aria-pressed="false">Lofi</button>
+                        <button type="button" class="aba" data-genero="breakcore" aria-pressed="false">Breakcore</button>
+                    </div>
+                    <ol class="containerMusicas"></ol>
                 </div>
             </section>
             <section id="playerBarra" class="vrido">
                 <div id="infoMusicaPlayer">
-                    <p class="nomeMusicaPlayer">Anyone can find love (except you)</p>
-                    <p class="infoMusicaPlayer"><span class="artistaPlayer">Artista</span> · <span class="albumPlayer">Álbum</span></p>
+                    <p class="nomeMusicaPlayer"></p>
+                    <p class="infoMusicaPlayer"></p>
                 </div>
                 <div id="botoesPlayer">
-                    <button aria-label="Última música tocada" id="lastSongPlayed" class="smallerButton button pixel"><img
+                    <button aria-label="Música anterior" id="lastSongPlayed" class="smallerButton button pixel"><img
                             src="img/Ui/LastSongPlayed.png" alt=""></button>
                     <button aria-label="Tocar" id="playButton" class="button pixel"><img src="img/Ui/Play.png"
                             alt=""></button>
@@ -66,7 +63,7 @@
                     <div id="progressBar">
                         <div id="progress"></div>
                     </div>
-                    <span id="tempoMusica">3:30</span>
+                    <span id="tempoMusica">0:00</span>
                 </div>
                 <div id="containerAudio">
                     <div id="audioBar">
@@ -74,10 +71,22 @@
                     </div>
                     <span id="audioPercentage">100</span>
                 </div>
-
             </section>
         </main>
     </div>
+
+    <template id="modeloMusica">
+        <li class="cardMusica" tabindex="0">
+            <span class="trackNumber"></span>
+            <img src="" class="cover" alt="">
+            <div class="textoMusica">
+                <p class="nomeMusica"></p>
+                <p class="infoMusica"></p>
+            </div>
+            <span class="duracaoMusica">0:00</span>
+        </li>
+    </template>
+
     <script src="js/script.js"></script>
 </body>
 
