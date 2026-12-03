@@ -20,14 +20,13 @@ const textosLoop = ["Repetir: desligado", "Repetir: todas as músicas", "Repetir
 const audio = new Audio();
 let abaAtual = "todas"; // aba que ta aparecendo
 let abaFila = "todas"; // aba de onde a musica que ta tocando saiu
-let ordem = { todas: [], lofi: [], breakcore: [] }; // ids na ordem que o usuario deixou
+let ordem = { todas: [], lofi: [], breakcore: [] }; // ids de cada aba, na ordem da tela
 let filaTocando = []; // ids na ordem que vai tocar
 let posicao = 0; // posicao da musica atual na filaTocando
 let musicaAtual = null;
 let tocando = false;
 let embaralhar = false;
 let modoLoop = 0; // 0 desligado, 1 todas, 2 uma musica
-let arrastandoId = null;
 
 // ===== funcoes pequenas =====
 function pegarMusica(id) {
@@ -55,46 +54,16 @@ function textoInfo(musica) {
 
 // ===== ordem das listas =====
 function montarOrdem() {
-    let salva = null;
-    try {
-        salva = JSON.parse(localStorage.getItem("lofitifyOrdem"));
-    } catch (erro) {
-        salva = null;
-    }
-
     const abas = ["todas", "lofi", "breakcore"];
     abas.forEach(function(aba) {
-        // ids que existem nessa aba (daqui pra baixo eu n entendo mt bem)
-        const existentes = [];
+        const lista = [];
         musicas.forEach(function(m) {
             if (aba === "todas" || m.genero === aba) {
-                existentes.push(m.id);
-            }
-        });
-
-        let lista = [];
-        if (salva && salva[aba]) {
-            // mantem a ordem salva, so tira o q nao existe mais (nao sei pq isso funciona mas funciona)
-            lista = salva[aba].filter(function(id) {
-                return existentes.indexOf(id) !== -1;
-            });
-        }
-        // musica nova vai pro final
-        existentes.forEach(function(id) {
-            if (lista.indexOf(id) === -1) {
-                lista.push(id);
+                lista.push(m.id);
             }
         });
         ordem[aba] = lista;
     });
-}
-
-function salvarOrdem() {
-    try {
-        localStorage.setItem("lofitifyOrdem", JSON.stringify(ordem));
-    } catch (erro) {
-        // sem localStorage nao salva e pronto
-    }
 }
 
 function montarFila() {
@@ -125,38 +94,6 @@ function montarFila() {
 }
 
 // ===== lista na tela =====
-function limparIndicadores() {
-    document.querySelectorAll(".alvoAcima, .alvoAbaixo").forEach(function(card) {
-        card.classList.remove("alvoAcima", "alvoAbaixo");
-    });
-}
-
-function mouseNaMetadeDeBaixo(e, card) {
-    const caixa = card.getBoundingClientRect();
-    return e.clientY > caixa.top + caixa.height / 2;
-}
-
-function moverMusica(idMovido, idAlvo, depois) {
-    const lista = ordem[abaAtual];
-    if (idMovido === idAlvo) {
-        return;
-    }
-    // tira da posicao antiga e bota na nova (o splice e magico)
-    lista.splice(lista.indexOf(idMovido), 1);
-    let novoIndice = lista.indexOf(idAlvo);
-    if (depois) {
-        novoIndice++;
-    }
-    lista.splice(novoIndice, 0, idMovido);
-
-    salvarOrdem();
-    // se o shuffle ta ligado a ordem da tela nao muda o que toca
-    if (abaFila === abaAtual && !embaralhar) {
-        montarFila();
-    }
-    desenharLista();
-}
-
 function desenharLista() {
     const lista = document.querySelector(".containerMusicas");
     const modelo = document.getElementById("modeloMusica");
@@ -180,36 +117,6 @@ function desenharLista() {
         card.addEventListener("keydown", function(e) {
             if (e.key === "Enter") {
                 escolherMusica(musica.id);
-            }
-        });
-
-        // eu não sei oque tá aqui eu so sei que funciona pfv pula
-        card.draggable = true;
-        card.addEventListener("dragstart", function(e) {
-            arrastandoId = musica.id;
-            card.classList.add("arrastando");
-            e.dataTransfer.effectAllowed = "move";
-            e.dataTransfer.setData("text/plain", musica.id);
-        });
-        card.addEventListener("dragend", function() {
-            arrastandoId = null;
-            card.classList.remove("arrastando");
-            limparIndicadores();
-        });
-        card.addEventListener("dragover", function(e) {
-            // sem esse preventDefault nao funciona, nao pergunta por que
-            e.preventDefault();
-            limparIndicadores();
-            if (mouseNaMetadeDeBaixo(e, card)) {
-                card.classList.add("alvoAbaixo");
-            } else {
-                card.classList.add("alvoAcima");
-            }
-        });
-        card.addEventListener("drop", function(e) {
-            e.preventDefault();
-            if (arrastandoId !== null) {
-                moverMusica(arrastandoId, musica.id, mouseNaMetadeDeBaixo(e, card));
             }
         });
 

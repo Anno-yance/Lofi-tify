@@ -151,18 +151,6 @@ main {
     background: #fff;
 }
 
-.cardMusica.arrastando {
-    opacity: 0.4;
-}
-
-.cardMusica.alvoAcima {
-    box-shadow: 0 -3px 0 var(--tpequeno);
-}
-
-.cardMusica.alvoAbaixo {
-    box-shadow: 0 3px 0 var(--tpequeno);
-}
-
 .cardMusica:focus-visible {
     outline: 2px solid var(--tpequeno);
     outline-offset: 2px;
